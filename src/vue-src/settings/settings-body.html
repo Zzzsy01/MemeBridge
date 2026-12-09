@@ -188,24 +188,12 @@
         <span class="import-name">Telegram Desktop</span>
       </button>
 
-      <button class="import-row" onclick="openDYImportDialog()">
-        <span class="import-ico">
-          <svg viewBox="0 0 1024 1024" fill="currentColor"><path d="M937.4 423.9c-84 0-165.7-27.3-232.9-77.8v352.3c0 179.9-138.6 325.6-309.6 325.6S85.3 878.3 85.3 698.4c0-179.9 138.6-325.6 309.6-325.6 17.1 0 33.7 1.5 49.9 4.3v186.6c-15.5-6.1-32-9.2-48.6-9.2-76.3 0-138.2 65-138.2 145.3 0 80.2 61.9 145.3 138.2 145.3 76.2 0 138.1-65.1 138.1-145.3V0H707c0 134.5 103.7 243.5 231.6 243.5v180.3l-1.2 0.1"/></svg>
-        </span>
-        <span class="import-name">抖音</span>
-      </button>
-
-      <button class="import-row" onclick="openWechatImportDialog()">
-        <span class="import-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 9.2c0-3-2.9-5.2-6.5-5.2S2.5 6.2 2.5 9.2c0 1.6.9 3 2.4 4l-.8 2.8 3.2-1.8c.8.2 1.6.4 2.5.4"/><path d="M21.5 14.6c0-2.5-2.4-4.4-5.4-4.4s-5.4 1.9-5.4 4.4 2.4 4.4 5.4 4.4c.7 0 1.4-.1 2-.3l2.8 1.6-.7-2.5c1.4-1 1.3-1.9 1.3-3.2z"/></svg>
-        </span>
-        <span class="import-name">微信</span>
-      </button>
+      <p>微信、抖音或小黑盒能另存为图片时，请先保存，再从主窗口导入原文件。</p>
     </div>
 
     <div class="section" data-group="connect">
       <div class="section-title">互联设置</div>
-      <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.6">与手机版 OhMyMeme 配对，互相同步表情包与配置。局域网互联需处于同一网段；USB 互联经数据线连接，无需网络</p>
+      <p style="font-size:11.5px;color:var(--muted);margin-bottom:10px;line-height:1.6">与手机版 MemeBridge 配对，互相同步表情包与配置。局域网互联需处于同一网段；USB 互联经数据线连接，无需网络</p>
       <div class="form-group">
         <label>端口</label>
         <input id="s-lan-port" value="17852">
@@ -217,6 +205,7 @@
       <label class="check-row" style="margin-bottom:12px">
         <input id="s-lan-secret-config" type="checkbox" onchange="toggleLanSecretConfig()">允许密钥传输（配置同步时包含 FTP/S3/R2/WebDAV 密码等密钥字段）<span class="immediate-hint">立即生效，仅本次会话</span>
       </label>
+      <p>微信、抖音或小黑盒能另存为图片时，请先保存，再从主窗口导入原文件。</p>
     </div>
 
     <div class="section" data-group="connect">
@@ -230,6 +219,7 @@
       </div>
       <div id="lan-status" style="font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.8"></div>
       <div id="lan-qr-wrap" style="display:none;margin-top:10px;padding:12px;background:var(--surface);border:1px solid var(--border);border-radius:8px;text-align:center"></div>
+      <p>微信、抖音或小黑盒能另存为图片时，请先保存，再从主窗口导入原文件。</p>
     </div>
 
     <div class="section" data-group="connect">
@@ -687,76 +677,6 @@
       <button id="btn-tg-retry" class="btn btn-secondary btn-sm" onclick="tgRetryPick()" style="display:none">手动选择 tdata 目录</button>
       <button id="btn-tg-close" class="btn btn-secondary btn-sm" onclick="closeTGOverlay()">关闭</button>
       <div id="tg-import-error" style="display:none;font-size:12px;color:var(--danger);margin-top:8px;word-break:break-all"></div>
-    </div>
-  </div>
-</div>
-
-<div id="dy-import-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:400;animation:fadeIn .15s">
-  <div style="background:var(--surface);border-radius:var(--radius-lg);padding:24px 28px;width:440px;border:1px solid var(--border);box-shadow:var(--shadow-lg)">
-    <div id="dy-config" style="display:block">
-      <div style="font-size:14px;font-weight:600;color:var(--fg);margin-bottom:4px">从抖音导入</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6">通过抖音网页版 API 下载自定义表情包（WebP 原格式保存，需登录 Cookie）</div>
-      <div class="form-group">
-        <label>抖音 Cookie</label>
-        <input id="s-dy-cookie" type="password" placeholder="粘贴抖音网页版 Cookie（sessionid=xxx; ...）" autocomplete="off">
-      </div>
-      <div id="dy-status" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;word-break:break-all;line-height:1.6"></div>
-      <div style="display:flex;gap:8px">
-        <button id="btn-dy-start" class="btn btn-primary btn-sm btn-flex" onclick="startDYImport()">开始下载</button>
-        <button class="btn btn-secondary btn-sm" onclick="closeDYOverlay()">取消</button>
-      </div>
-    </div>
-    <div id="dy-progress" style="display:none;text-align:center">
-      <div style="font-size:14px;font-weight:600;color:var(--fg);margin-bottom:4px" id="dy-import-title">正在导入...</div>
-      <div style="font-size:12px;color:var(--fg-secondary);margin-bottom:12px;word-break:break-all" id="dy-import-msg">准备中</div>
-      <div style="width:100%;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:6px">
-        <div id="dy-import-bar" style="width:0%;height:100%;background:var(--accent);border-radius:4px;transition:width .3s"></div>
-      </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-bottom:16px">
-        <span id="dy-import-pct">0%</span>
-      </div>
-      <button id="btn-dy-close" class="btn btn-secondary btn-sm" onclick="closeDYOverlay()">关闭</button>
-      <div id="dy-import-error" style="display:none;font-size:12px;color:var(--danger);margin-top:8px;word-break:break-all"></div>
-    </div>
-  </div>
-</div>
-
-<div id="wechat-import-overlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);align-items:center;justify-content:center;z-index:400;animation:fadeIn .15s">
-  <div style="background:var(--surface);border-radius:var(--radius-lg);padding:24px 28px;width:440px;border:1px solid var(--border);box-shadow:var(--shadow-lg)">
-    <div id="wechat-config" style="display:block">
-      <div style="font-size:14px;font-weight:600;color:var(--fg);margin-bottom:4px">从微信导入</div>
-      <div style="font-size:11.5px;color:var(--danger);background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.35);border-radius:6px;padding:7px 10px;margin-bottom:10px;line-height:1.6">警告：该功能可能不符合微信用户协议，请谨慎使用！</div>
-      <div style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6">从微信电脑版本地缓存提取收藏表情（需微信正在运行，仅 Windows 支持）。微信文件目录是存放所有账号数据的根目录（xwechat_files），其下以 wxid_ 开头或含表情库（emoticon.db）的文件夹为各账号目录</div>
-      <div class="form-group">
-        <label>微信文件目录（根目录）</label>
-        <input id="s-wechat-root" readonly placeholder="未设置，将自动检测">
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:10px">
-        <button id="btn-wechat-pick" class="btn btn-secondary btn-sm btn-flex" onclick="pickWechatRoot()">手动指定微信目录</button>
-      </div>
-      <div class="form-group" style="margin-bottom:10px" id="s-wechat-account-group" hidden>
-        <label>账号</label>
-        <select id="s-wechat-account">
-          <option value="">自动选择（仅一个账号时）</option>
-        </select>
-      </div>
-      <div id="wechat-status" style="font-size:11.5px;color:var(--muted);margin-bottom:10px;word-break:break-all;line-height:1.6"></div>
-      <div style="display:flex;gap:8px">
-        <button id="btn-wechat-inspect" class="btn btn-secondary btn-sm btn-flex" onclick="inspectWechat()">检测环境</button>
-        <button id="btn-wechat-start" class="btn btn-primary btn-sm btn-flex" onclick="startWechatImport()">开始导入</button>
-      </div>
-    </div>
-    <div id="wechat-progress" style="display:none;text-align:center">
-      <div style="font-size:14px;font-weight:600;color:var(--fg);margin-bottom:4px" id="wechat-import-title">正在导入...</div>
-      <div style="font-size:12px;color:var(--fg-secondary);margin-bottom:12px;word-break:break-all" id="wechat-import-msg">准备中</div>
-      <div style="width:100%;height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-bottom:6px">
-        <div id="wechat-import-bar" style="width:0%;height:100%;background:var(--accent);border-radius:4px;transition:width .3s"></div>
-      </div>
-      <div style="font-size:11.5px;color:var(--muted);margin-bottom:16px">
-        <span id="wechat-import-pct">0%</span>
-      </div>
-      <button id="btn-wechat-close" class="btn btn-secondary btn-sm" onclick="closeWechatOverlay()">取消导入</button>
-      <div id="wechat-import-error" style="display:none;font-size:12px;color:var(--danger);margin-top:8px;word-break:break-all"></div>
     </div>
   </div>
 </div>

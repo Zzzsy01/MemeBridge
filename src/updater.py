@@ -17,8 +17,8 @@ from . import __version__
 
 logger = logging.getLogger(__name__)
 
-_GITHUB_LATEST = "https://api.github.com/repos/OhMyMeme/OhMyMeme/releases/latest"
-_GITHUB_LIST = "https://api.github.com/repos/OhMyMeme/OhMyMeme/releases?per_page=5"
+_GITHUB_LATEST = "https://api.github.com/repos/Zzzsy01/MemeBridge/releases/latest"
+_GITHUB_LIST = "https://api.github.com/repos/Zzzsy01/MemeBridge/releases?per_page=5"
 STORE_URL = "https://apps.microsoft.com/detail/9PD2TD8H8ZH0"
 
 # GitHub 镜像（按顺序逐个尝试）
@@ -144,7 +144,7 @@ def last_downloaded_path() -> str:
 
 
 def _try_fetch(url: str, timeout: int) -> bytes:
-    req = urllib.request.Request(url, headers={"User-Agent": "OhMyMeme"})
+    req = urllib.request.Request(url, headers={"User-Agent": "MemeBridge"})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return resp.read()
 
@@ -347,15 +347,15 @@ def _macos_arch() -> str:
 def _default_asset_name() -> str:
     """URL 无文件名时的平台默认资产名"""
     if platform.system() == "Linux":
-        return f"OhMyMeme-v{__version__}-x86_64.AppImage"
+        return f"MemeBridge-v{__version__}-x86_64.AppImage"
     if platform.system() == "Darwin":
-        return f"OhMyMeme-v{__version__}-{_macos_arch()}.dmg"
-    return "OhMyMeme-setup.exe"
+        return f"MemeBridge-v{__version__}-{_macos_arch()}.dmg"
+    return "MemeBridge-setup.exe"
 
 
 def _try_download(url: str, dest: str, reporthook) -> str:
     """下载单个 URL 到临时文件 dest，成功返回 dest"""
-    req = urllib.request.Request(url, headers={"User-Agent": "OhMyMeme"})
+    req = urllib.request.Request(url, headers={"User-Agent": "MemeBridge"})
     CHUNK = 8192
     with urllib.request.urlopen(req, timeout=30) as src:
         total = int(src.headers.get("Content-Length", 0))

@@ -58,7 +58,7 @@ def _virtual_first_run() -> bool:
 
 
 def marker_path() -> Path:
-    """检测标记文件路径（%APPDATA%/OhMyMeme/env_check.json）"""
+    """检测标记文件路径（%APPDATA%/MemeBridge/env_check.json）"""
     return _get_config_dir() / _MARKER_NAME
 
 
@@ -86,7 +86,7 @@ def mark_done(checks, path=None) -> None:
 
 
 def agreement_path() -> Path:
-    """用户协议同意标记文件路径（%APPDATA%/OhMyMeme/agreement.json）"""
+    """用户协议同意标记文件路径（%APPDATA%/MemeBridge/agreement.json）"""
     return _get_config_dir() / _AGREEMENT_MARKER_NAME
 
 
@@ -328,7 +328,7 @@ def _run_tk(checks) -> None:
         raise RuntimeError("tkinter 不可用")
     failed = any(not c["ok"] for c in checks)
     root = tkinter.Tk()
-    root.title("OhMyMeme 环境检测")
+    root.title("MemeBridge 环境检测")
     root.resizable(False, False)
 
     body = tkinter.Frame(root, padx=18, pady=14)
@@ -396,14 +396,14 @@ def _run_messagebox(checks) -> None:
     """tkinter 不可用时的 ctypes MessageBox 兜底（确定同样写标记）"""
     import ctypes
 
-    lines = ["OhMyMeme 环境检测", ""]
+    lines = ["MemeBridge 环境检测", ""]
     for c in checks:
         status = "通过" if c["ok"] else "未通过"
         lines.append(f"[{status}] {c['name']}：{c['detail']}")
     lines.append("")
     lines.append("点「确定」继续启动并记住本次检测；点「取消」本次不记住。")
     ret = ctypes.windll.user32.MessageBoxW(
-        None, "\n".join(lines), "OhMyMeme 环境检测", 0x01
+        None, "\n".join(lines), "MemeBridge 环境检测", 0x01
     )
     if ret == 1:
         mark_done(checks)

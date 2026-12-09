@@ -203,3 +203,7 @@ python -m pytest tests/ -v   # 测试
 - 新增依赖已同步 `requirements.txt` + `environment.yml`
 - 新增功能/文件已同步 `README.md` 与 `AGENTS.md`
 - 涉及前端改动已重新 `npx vite build`
+
+## MemeBridge 的构建入口
+
+执行 `npm ci` 与 `npm run build` 后，Windows 可用 `python scripts/build.py --build-only` 生成 `dist/MemeBridge/`。指定工作区构建好的 FFmpeg 可使用 `OHMYMEME_FFMPEG`，本机开发允许用 `--allow-missing-ffmpeg` 验证不含该组件的包。Actions 使用仓库内脚本编译并校验 FFmpeg，然后打包 Windows 便携版。源码环境和打包入口见 README。

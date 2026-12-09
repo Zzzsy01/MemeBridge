@@ -10,7 +10,7 @@ from pathlib import Path
 from . import __version__
 from .crypto_util import decrypt_data, encrypt_data
 
-APP_NAME = "OhMyMeme"
+APP_NAME = "MemeBridge"
 
 # 目录存在性复查间隔：逐行读目录属性时避免每次 mkdir，同时容忍运行期被外部删除
 _DIR_RECHECK_S = 5.0

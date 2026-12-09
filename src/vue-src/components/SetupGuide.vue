@@ -176,7 +176,7 @@ defineExpose({ show, close })
       <div class="guide-body">
         <!-- 欢迎 -->
         <template v-if="stepKeys[step] === 'welcome'">
-          <h3 class="guide-h">欢迎使用 OhMyMeme</h3>
+          <h3 class="guide-h">欢迎使用 MemeBridge</h3>
           <p class="guide-p">花一分钟完成基础设置，所有选项之后都可在设置页随时修改。</p>
           <ul class="guide-list">
             <li>设置全局快捷键，随时呼出窗口</li>
@@ -190,7 +190,7 @@ defineExpose({ show, close })
         <!-- 快捷键 -->
         <template v-else-if="stepKeys[step] === 'hotkey'">
           <h3 class="guide-h">全局快捷键</h3>
-          <p class="guide-p">按下快捷键即可呼出 / 隐藏 OhMyMeme。点击输入框后按下新的组合键即可修改。</p>
+          <p class="guide-p">按下快捷键即可呼出 / 隐藏 MemeBridge。点击输入框后按下新的组合键即可修改。</p>
           <div class="guide-row">
             <input
               ref="hkInputEl" class="guide-hk" readonly
@@ -206,9 +206,9 @@ defineExpose({ show, close })
         <!-- 开机自启 -->
         <template v-else-if="stepKeys[step] === 'autostart'">
           <h3 class="guide-h">开机自启</h3>
-          <p class="guide-p">是否在开机时自动启动 OhMyMeme（可随时在设置页修改）。</p>
+          <p class="guide-p">是否在开机时自动启动 MemeBridge（可随时在设置页修改）。</p>
           <label class="guide-check">
-            <input v-model="autoStart" type="checkbox">开机自动启动 OhMyMeme
+            <input v-model="autoStart" type="checkbox">开机自动启动 MemeBridge
           </label>
         </template>
 

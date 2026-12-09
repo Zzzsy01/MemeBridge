@@ -7,8 +7,8 @@ const agreed = ref(false)
 const boxEl = ref<HTMLElement>()
 const checkboxEl = ref<HTMLInputElement>()
 
-const AGREEMENT_URL = 'https://github.com/OhMyMeme/OhMyMeme/blob/dev/docs/user_agreement.md'
-const PRIVACY_URL = 'https://github.com/OhMyMeme/OhMyMeme/blob/dev/docs/privacy.md'
+const AGREEMENT_URL = 'https://github.com/Zzzsy01/MemeBridge/blob/main/docs/user_agreement.md'
+const PRIVACY_URL = 'https://github.com/Zzzsy01/MemeBridge/blob/main/docs/privacy.md'
 
 async function show() {
   agreed.value = false
@@ -47,7 +47,7 @@ defineExpose({ show })
       ref="boxEl" class="agreement-box" role="dialog" aria-modal="true" aria-label="用户协议与隐私策略"
       @keydown="onKeydown"
     >
-      <div class="agreement-title">欢迎使用 OhMyMeme</div>
+      <div class="agreement-title">欢迎使用 MemeBridge</div>
       <p class="agreement-p">
         开始使用前，请仔细阅读
         <a href="#" class="agreement-link" @click.prevent="openDoc(AGREEMENT_URL)">《用户协议》</a>与

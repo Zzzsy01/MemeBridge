@@ -1,26 +1,26 @@
-# OhMyMeme User Agreement
+# MemeBridge User Agreement
 
 English（[简体中文](user_agreement.md)）
 
-Last updated: 2026-11-14
+Last updated: 2026-12-09
 
 ---
 
 ### 1. Acceptance
 
-Welcome to OhMyMeme ("the app" or "we"). The app is a sticker/meme manager that runs locally on your device.
+Welcome to MemeBridge ("the app" or "we"). The app is a sticker/meme manager that runs locally on your device.
 
 By checking "I have read the User Agreement and Privacy Policy" and clicking "Get Started" on first launch, or by continuing to use the app, you agree to this User Agreement and the [Privacy Policy](privacy-en.md). If you do not agree, stop using the app and uninstall it.
 
 ### 2. Software License
 
-- The app is **open-source software**, licensed free of charge under the [GNU General Public License v3.0 (GPL-3.0)](../LICENSE). Source code: [github.com/OhMyMeme/OhMyMeme](https://github.com/OhMyMeme/OhMyMeme).
+- The app is **open-source software**, licensed free of charge under the [GNU General Public License v3.0 (GPL-3.0)](../LICENSE). Source code: [github.com/Zzzsy01/MemeBridge](https://github.com/Zzzsy01/MemeBridge).
 - You may use, copy, distribute, and modify the app under the GPL-3.0. The full license text is in the [LICENSE](../LICENSE) file in the repository, which forms part of this Agreement.
 - The app is distributed via Microsoft Store (MSIX), installers (InnoSetup/NSIS), AppImage, etc. All channels build from the same source.
 
 ### 3. Features
 
-The app provides, among others: sticker management, global hotkey invocation, clipboard copy, import from Douyin / WeChat / QQ (incl. QQNT) / Telegram Desktop, FTP/S3/R2/WebDAV cloud sync, LAN interconnect, and plugin extensions.
+The app provides, among others: sticker management, global hotkey invocation, clipboard copy, import from saved images, QQ (including QQNT) and Telegram Desktop, FTP/S3/R2/WebDAV cloud sync, LAN interconnect, and plugin extensions.
 
 The app depends on the operating system and third-party components (e.g. WebView2, .NET Desktop Runtime, ffmpeg). On first launch an environment check runs and may prompt you to install or repair required components.
 
@@ -33,7 +33,7 @@ The app depends on the operating system and third-party components (e.g. WebView
 
 ### 5. Third-Party Services
 
-Some features rely on third-party services, including: GitHub and mirrors for update checks; Douyin domains for Douyin import; WeChat CDN for WeChat sticker import; ADB download sources and third-party lookup APIs for QQ-related import; and `contributor.starsfire.top` for contributor avatars on the About page. These services are operated by their respective owners, who are responsible for their availability, terms, and data handling. Using a feature implies acceptance of that service's terms. See the [Privacy Policy](privacy-en.md) for the full list.
+Some features rely on third-party services, including: GitHub and mirrors for update checks; ADB download sources and third-party lookup APIs for QQ-related import; and `contributor.starsfire.top` for contributor avatars on the About page. These services are operated by their respective owners, who are responsible for their availability, terms, and data handling. Using a feature implies acceptance of that service's terms. See the [Privacy Policy](privacy-en.md) for the full list.
 
 ### 6. Plugins
 
@@ -61,4 +61,4 @@ This Agreement is governed by the laws of the People's Republic of China. Disput
 
 ### 12. Contact
 
-[Issues · OhMyMeme/OhMyMeme](https://github.com/OhMyMeme/OhMyMeme/issues)
+[Issues · Zzzsy01/MemeBridge](https://github.com/Zzzsy01/MemeBridge/issues)

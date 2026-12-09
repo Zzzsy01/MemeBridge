@@ -589,3 +589,7 @@ python scripts/build.py --lang en  # 指定语言构建
 ## 版本管理
 - 版本号唯一来源: `src/__init__.py` → `__version__ = "*.*.*"`
 - `scripts/build.py` 用正则从该文件提取版本；`--version`/`--nightly` 会临时改写 `__init__.py` 构建，完成后恢复
+
+## MemeBridge 的开发入口
+
+使用 README 和 docs/DECISIONS.md 的分支说明。应用发行包采用独立存储目录，并排除上游的微信密钥辅助程序及抖音 Cookie 导入。保持同步协议、图片哈希和 SQLite 结构兼容。提交前运行前端构建、Python Lint 和关键导入、同步与启动测试。

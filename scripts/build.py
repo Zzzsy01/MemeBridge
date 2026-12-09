@@ -29,7 +29,7 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SRC_DIR = PROJECT_ROOT / "src"
 BUILD_DIR = PROJECT_ROOT / "dist"
-APP_NAME = "OhMyMeme"
+APP_NAME = "MemeBridge"
 
 # 裁剪版 ffmpeg（TG 导入 webm->webp 用，仅 Windows 打包内置）
 FFMPEG_DEST = (
@@ -775,20 +775,9 @@ def build_pyinstaller(target=None, ffmpeg=None):
         str(SRC_DIR / "resources") + sep + "src/resources",
         "--add-data",
         str(SRC_DIR / "adb-help.txt") + sep + "src/adb-help.txt",
-        "--add-data",
-        str(PROJECT_ROOT / "config" / "offsets.json") + sep + "config",
     ]
-    keyfinder = SRC_DIR / "wechat_keyfinder" / "wechat_keyfinder.exe"
-    if IS_WINDOWS and target in (None, "Windows"):
-        if keyfinder.is_file():
-            cmd += [
-                "--add-binary",
-                str(keyfinder) + sep + "src/wechat_keyfinder",
-            ]
-        else:
-            print(L("keyfinder_missing", keyfinder))
-        if ffmpeg is not None:
-            cmd += ["--add-binary", str(ffmpeg) + sep + FFMPEG_DEST]
+    if IS_WINDOWS and target in (None, "Windows") and ffmpeg is not None:
+        cmd += ["--add-binary", str(ffmpeg) + sep + FFMPEG_DEST]
     cmd += [
         "--hidden-import",
         "src.main",
@@ -796,6 +785,10 @@ def build_pyinstaller(target=None, ffmpeg=None):
     ]
 
     exclude = [
+        "src.wechat_probe",
+        "src.douyin",
+        "src.douyin_dl",
+        "src.abogus",
         "numpy",
         "PyQt5",
         "PyQt5.QtCore",
@@ -916,8 +909,8 @@ def build_installer(version, target=None, filename_version=None):
         '#define MyAppVersion "%s"' % app_version,
     )
     iss_content = iss_content.replace(
-        "OutputBaseFilename=OhMyMeme-{#MyAppVersion}-setup",
-        "OutputBaseFilename=OhMyMeme-%s-setup" % filename_version,
+        "OutputBaseFilename=MemeBridge-{#MyAppVersion}-setup",
+        "OutputBaseFilename=MemeBridge-%s-setup" % filename_version,
     )
     source_dir_abs = str(dist_dir.resolve())
     iss_content = iss_content.replace(
@@ -1434,11 +1427,6 @@ if __name__ == "__main__":
             # helper/ffmpeg 随包分发：先编译/定位，再打包（helper 按实际产物注入哈希）
             ffmpeg = None
             if target == "Windows":
-                keyfinder = build_keyfinder_helper(
-                    allow_missing=args.allow_missing_keyfinder
-                )
-                if keyfinder:
-                    keyfinder_original = pin_keyfinder_hash(keyfinder)
                 ffmpeg = ensure_ffmpeg(allow_missing=args.allow_missing_ffmpeg)
             version = build_pyinstaller(target=target, ffmpeg=ffmpeg)
             if args.build_only:

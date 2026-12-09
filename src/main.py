@@ -1,4 +1,4 @@
-"""OhMyMeme 主程序入口 - WebView UI + 托盘 + 全局快捷键"""
+"""MemeBridge 主程序入口 - WebView UI + 托盘 + 全局快捷键"""
 
 import logging
 import os
@@ -256,7 +256,7 @@ class OhMyMemeApp:
             except Exception:
                 pass
         self._cfg.save()
-        logger.info("OhMyMeme 已退出")
+        logger.info("MemeBridge 已退出")
         # 强制退出，避免残留的非 daemon 线程阻止解释器正常退出
         os._exit(0)
 
@@ -264,7 +264,7 @@ class OhMyMemeApp:
 def main():
     import argparse
 
-    parser = argparse.ArgumentParser(description="OhMyMeme")
+    parser = argparse.ArgumentParser(description="MemeBridge")
     parser.add_argument(
         "--debug-update",
         action="store_true",
@@ -334,13 +334,13 @@ def main():
         return
 
     if not acquire_single_instance():
-        logger.warning("检测到 OhMyMeme 已在运行，退出当前实例")
+        logger.warning("检测到 MemeBridge 已在运行，退出当前实例")
         if os.name == "nt":
             try:
                 import ctypes
 
                 ctypes.windll.user32.MessageBoxW(
-                    None, "OhMyMeme 已在运行", "OhMyMeme", 0x40
+                    None, "MemeBridge 已在运行", "MemeBridge", 0x40
                 )
             except Exception:
                 pass
@@ -357,7 +357,7 @@ def main():
                     with winreg.OpenKey(
                         winreg.HKEY_CURRENT_USER, key_path, 0, winreg.KEY_QUERY_VALUE
                     ) as key:
-                        val, typ = winreg.QueryValueEx(key, "OhMyMeme")
+                        val, typ = winreg.QueryValueEx(key, "MemeBridge")
                         logger.info("  Registry Run key: exists -> %s", val)
                 except FileNotFoundError:
                     logger.info("  Registry Run key: not found")
@@ -367,7 +367,7 @@ def main():
                 logger.info("  Registry Run key: import error -> %s", e)
             sp = _startup_folder_path()
             logger.info("  Startup folder: %s", sp)
-            shortcut = sp / "OhMyMeme.lnk"
+            shortcut = sp / "MemeBridge.lnk"
             logger.info("  Shortcut exists: %s", shortcut.exists())
         else:
             logger.info("  (non-Windows, skipped registry/startup-folder checks)")

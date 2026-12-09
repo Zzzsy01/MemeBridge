@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- OhMyMeme MSIX manifest (Microsoft Store / sideload) -->
+<!-- MemeBridge MSIX manifest (Microsoft Store / sideload) -->
 <!--
   Identity 字段来自 Partner Center（产品 → 产品标识），均为公开标识（非密钥）：
     Name               = Package/Identity/Name
@@ -17,12 +17,12 @@
   IgnorableNamespaces="uap rescap">
 
   <Identity
-    Name="TNTXZ.OhMyMeme"
+    Name="MemeBridge.Desktop"
     Publisher="CN=4215BB25-0E28-400F-94EF-AF09583E9BCF"
     Version="0.0.0.0" />
 
   <Properties>
-    <DisplayName>OhMyMeme</DisplayName>
+    <DisplayName>MemeBridge</DisplayName>
     <PublisherDisplayName>TNTXZ</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>轻量化跨平台表情包管理系统</Description>
@@ -38,9 +38,9 @@
   </Resources>
 
   <Applications>
-    <Application Id="OhMyMeme" Executable="OhMyMeme.exe" EntryPoint="windows.fullTrustApplication">
+    <Application Id="MemeBridge" Executable="MemeBridge.exe" EntryPoint="windows.fullTrustApplication">
       <uap:VisualElements
-        DisplayName="OhMyMeme"
+        DisplayName="MemeBridge"
         Description="轻量化跨平台表情包管理系统"
         BackgroundColor="transparent"
         Square150x150Logo="Assets\Square150x150Logo.png"

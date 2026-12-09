@@ -561,7 +561,7 @@ def test_webui_html_exists():
     assert HTML_DIR.exists()
     assert (HTML_DIR / "index.html").exists()
     html = (HTML_DIR / "index.html").read_text(encoding="utf-8")
-    assert "OhMyMeme" in html
+    assert "MemeBridge" in html
     assert "search" in html
     # 前端样式/脚本已从 HTML 拆分为独立静态文件
     assert (HTML_DIR / "index.css").exists()
@@ -1084,7 +1084,7 @@ def test_about_links_static_contract():
     settings_js = _SETTINGS_LEGACY.read_text(encoding="utf-8")
     assert "openAboutUrl('github')" in settings_html
     assert "openAboutUrl('qq')" in settings_html
-    assert "https://github.com/OhMyMeme/OhMyMeme" in settings_js
+    assert "https://github.com/Zzzsy01/MemeBridge" in settings_js
     assert "qm.qq.com/cgi-bin/qm/qr" in settings_js
     assert "api('open_url'" in settings_js
 
@@ -1113,15 +1113,11 @@ def test_open_url_dispatches_to_default_browser(monkeypatch):
     assert calls == ["https://github.com/OhMyMeme/OhMyMeme"]
 
 
-def test_wechat_dialog_user_agreement_warning():
-    """微信导入对话框须常驻用户协议警告（合规提示，防被删）"""
-    from src.webui import HTML_DIR
-
+def test_settings_offer_file_import_for_platform_images():
     html = _SETTINGS_BODY.read_text(encoding="utf-8")
-    seg = html.split('id="wechat-config"', 1)
-    assert len(seg) == 2
-    warn_seg = seg[1].split('id="wechat-progress"', 1)[0]
-    assert "该功能可能不符合微信用户协议，请谨慎使用！" in warn_seg
+    assert "微信、抖音或小黑盒能另存为图片时" in html
+    assert 'id="wechat-config"' not in html
+    assert 'id="s-dy-cookie"' not in html
 
 
 def test_sorting_visual_feedback_static_contract():

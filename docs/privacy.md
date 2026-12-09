@@ -1,4 +1,4 @@
-# OhMyMeme 隐私策略
+# MemeBridge 隐私策略
 
 简体中文（[English](privacy-en.md)）
 
@@ -10,7 +10,7 @@
 
 ### 1. 概述
 
-OhMyMeme（下称「本应用」）是一款在您的本机运行的表情包管理与同步工具。开发者**不运营任何用于收集用户数据的服务器**，本应用不设账号体系，不接入统计、埋点或崩溃上报服务。本应用不收集、不上传您的个人信息。
+MemeBridge（下称「本应用」）是一款在您的本机运行的表情包管理与同步工具。开发者**不运营任何用于收集用户数据的服务器**，本应用不设账号体系，不接入统计、埋点或崩溃上报服务。本应用不收集、不上传您的个人信息。
 
 ### 2. 收集的信息
 
@@ -18,8 +18,8 @@ OhMyMeme（下称「本应用」）是一款在您的本机运行的表情包管
 
 ### 3. 数据存储位置
 
-- 配置：Windows `%APPDATA%\OhMyMeme\config.json`（macOS/Linux 为对应配置目录）
-- 数据：数据库、原图、缩略图、同步索引等，Windows 位于 `%LOCALAPPDATA%\OhMyMeme\`
+- 配置：Windows `%APPDATA%\MemeBridge\config.json`（macOS/Linux 为对应配置目录）
+- 数据：数据库、原图、缩略图、同步索引等，Windows 位于 `%LOCALAPPDATA%\MemeBridge\`
 - 全部数据仅保存在您的本机；云端同步所需的密码等敏感字段经加密（AES/Fernet）后落盘
 - 卸载应用不会自动删除这些文件，您可自行删除上述目录以彻底清除数据
 
@@ -31,8 +31,6 @@ OhMyMeme（下称「本应用」）是一款在您的本机运行的表情包管
 | --- | --- | --- |
 | 检查更新 | `api.github.com`、`github.com` 及镜像 `github.dpik.top`、`gh.dpik.top`、`gh-proxy.org` | 读取最新版本号；仅常规 HTTP 请求（含 IP），不含个人数据 |
 | 云端同步（需您自行配置） | 您自己的 FTP / S3 / R2 / WebDAV 服务器 | 上传/下载您的表情包与索引，直接发往**您本人**的存储服务 |
-| 抖音导入 | `douyin.com` 等抖音域名 | 携带您自行提供的 Cookie 拉取您的自定义表情（Cookie 仅发往抖音） |
-| 微信表情导入 | 微信 CDN `vweixinf.tc.qq.com`、`wxapp.tc.qq.com` | 下载您的收藏表情图片 |
 | 手机版 QQ 导入 | `googledownloads.cn` | 下载 ADB 工具，用于读取您手机上的 QQ 收藏表情 |
 | 设置页「关于」 | `contributor.starsfire.top` | 拉取贡献者头像用于展示 |
 | 电脑版 QQ（QQNT）导入 | `uapis.cn` | 查询您的 QQ 昵称用于展示 |
@@ -42,7 +40,7 @@ OhMyMeme（下称「本应用」）是一款在您的本机运行的表情包管
 
 ### 5. 剪贴板与本地文件
 
-为实现导入/复制表情，本应用会读写系统剪贴板；为导入表情，会读取您指定的本地目录及 Telegram / QQ / 微信的本地缓存文件，以及（微信导入）读取微信进程内存以提取解密密钥。以上操作全部在本机完成，内容不会上传给开发者。
+为实现导入/复制表情，本应用会读写系统剪贴板；为导入表情，会读取您指定的本地目录及 Telegram / QQ 的本地图片文件。以上操作全部在本机完成，内容不会上传给开发者。
 
 ### 6. 插件
 
@@ -64,4 +62,4 @@ OhMyMeme（下称「本应用」）是一款在您的本机运行的表情包管
 
 本策略如有更新将随版本在项目仓库中更新并注明日期。
 
-联系方式：[Issues · OhMyMeme/OhMyMeme](https://github.com/OhMyMeme/OhMyMeme/issues)
+联系方式：[Issues · Zzzsy01/MemeBridge](https://github.com/Zzzsy01/MemeBridge/issues)

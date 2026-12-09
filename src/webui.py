@@ -1554,7 +1554,7 @@ class JsApi:
         except Exception:
             return False
 
-    def copy_meme(self, meme_id):
+    def copy_meme(self, meme_id, original=False):
         # 复制表情到剪贴板；copy_resize_mode: 0不处理 1webp缩放 2转gif
         # 3转gif隐写原图 4仅改后缀为gif
         row = self._db.get_by_id(meme_id)
@@ -1563,7 +1563,7 @@ class JsApi:
         path = self._find_meme_file(row["filename"])
         if not path:
             return {"ok": False, "status": "copy_failed"}
-        resize_mode = int(self._cfg.get("copy_resize_mode", 4) or 0)
+        resize_mode = 0 if original else int(self._cfg.get("copy_resize_mode", 4) or 0)
         resize_max = int(self._cfg.get("copy_resize_max", 200) or 200)
         avoid_webp = bool(self._cfg.get("copy_avoid_webp", False))
         match resize_mode:
@@ -1577,7 +1577,7 @@ class JsApi:
                 path = convert_image_mode_4(path, resize_max) or path
         # 复制微信等应用会把 WebP 当文件，故兜底把残余 WebP 转为 GIF/JPG
         # 模式 4 要求字节完全不变，不参与该兜底
-        if avoid_webp and resize_mode != 4:
+        if not original and avoid_webp and resize_mode != 4:
             path = convert_avoid_webp(path, resize_max)
         ok = copy_image_to_clipboard(path)
         if not ok:
@@ -3970,7 +3970,7 @@ class SettingsApi:
         result = self._dialog(
             webview.FileDialog.SAVE,
             allow_multiple=False,
-            save_filename="OhMyMeme-logs.txt",
+            save_filename="MemeBridge-logs.txt",
             file_types=("文本文件 (*.txt)",),
         )
         if not result:
@@ -4051,73 +4051,6 @@ class SettingsApi:
 
     def cancel_tg_import(self):
         tg_stickers.cancel_tg_import()
-
-    def start_douyin_import(self, cookie: str) -> dict:
-        """启动抖音表情包下载导入（全部下载）"""
-        try:
-            from . import douyin
-        except ImportError as e:
-            return {"ok": False, "error": f"缺少依赖: {e}"}
-
-        started = douyin.start_douyin_import(self._webui, cookie)
-        if not started:
-            return {"ok": False, "error": "已有导入任务正在进行"}
-        return {"ok": True}
-
-    def get_douyin_import_progress(self) -> dict:
-        from . import douyin
-
-        return douyin.get_douyin_progress()
-
-    def cancel_douyin_import(self):
-        from . import douyin
-
-        douyin.cancel_douyin_import()
-
-    def pick_wechat_root(self):
-        """手动选择微信文件根目录"""
-        result = self._dialog(webview.FileDialog.FOLDER)
-        if not result:
-            return {"ok": False, "cancelled": True}
-        path = result[0] if isinstance(result, (tuple, list)) else result
-        if not os.path.isdir(path):
-            return {"ok": False, "error": "所选目录不存在"}
-        return {"ok": True, "path": path}
-
-    def inspect_wechat_environment(self, user_root=None):
-        """检测微信环境"""
-        from . import wechat_probe
-
-        return wechat_probe.inspect_wechat_environment(user_root)
-
-    def list_wechat_stickers(self, user_root, account_path=None):
-        """列出可导入的微信表情"""
-        from . import wechat_probe
-
-        return wechat_probe.list_wechat_stickers(user_root, account_path)
-
-    def start_wechat_import(self, user_root=None, download=True, account_path=None):
-        """启动微信表情包导入，已有任务时返回 {"ok": False}"""
-        from . import wechat_probe
-
-        started = wechat_probe.start_wechat_import(
-            self._webui, user_root, download, account_path
-        )
-        if not started:
-            return {"ok": False, "error": "已有导入任务正在进行"}
-        return {"ok": True}
-
-    def get_wechat_import_progress(self):
-        """获取微信导入进度"""
-        from . import wechat_probe
-
-        return wechat_probe.get_wechat_progress()
-
-    def cancel_wechat_import(self):
-        """取消微信导入"""
-        from . import wechat_probe
-
-        wechat_probe.cancel_wechat_import()
 
     def qqnt_check_env(self) -> dict:
         """检查 QQNT 提取环境，返回 get_extract_status 结果"""
@@ -6454,7 +6387,7 @@ class WebUI:
         wx, wy = self._saved_window_position()
         width, height = self._resolve_window_size()
         self._window = webview.create_window(
-            "OhMyMeme",
+            "MemeBridge",
             url,
             js_api=self._api,
             width=width,
@@ -6510,7 +6443,7 @@ class WebUI:
                 except Exception:
                     sx = sy = None
             self._settings_window = webview.create_window(
-                "设置 - OhMyMeme",
+                "设置 - MemeBridge",
                 settings_url,
                 js_api=self._settings_api,
                 width=sw,

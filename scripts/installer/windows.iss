@@ -1,15 +1,15 @@
-; OhMyMeme Windows Installer (Inno Setup)
+; MemeBridge Windows Installer (Inno Setup)
 ; 编译: iscc windows.iss
 
-#define MyAppName "OhMyMeme"
+#define MyAppName "MemeBridge"
 #define MyAppVersion "0.1.0"
-#define MyAppPublisher "OhMyMeme"
-#define MyAppURL "https://github.com/OhMyMeme/OhMyMeme"
-#define MyAppExeName "OhMyMeme.exe"
+#define MyAppPublisher "MemeBridge"
+#define MyAppURL "https://github.com/Zzzsy01/MemeBridge"
+#define MyAppExeName "MemeBridge.exe"
 #define SourceDir "..\..\dist\src.dist"
 
 [Setup]
-AppId={{B8F4A3D2-1C5E-4A7B-9D6F-8E2C3A1B5D7F}
+AppId={{095FC7E2-7B82-4C08-A620-CDD3E4F4CE58}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppVerName={#MyAppName} {#MyAppVersion}
@@ -19,7 +19,7 @@ DefaultDirName={autopf}\{#MyAppName}
 DefaultGroupName={#MyAppName}
 AllowNoIcons=yes
 OutputDir=..\..\dist
-OutputBaseFilename=OhMyMeme-{#MyAppVersion}-setup
+OutputBaseFilename=MemeBridge-{#MyAppVersion}-setup
 Compression=lzma2/ultra64
 SolidCompression=yes
 WizardStyle=modern

@@ -19,7 +19,7 @@ import SyncStatusBadge from './components/SyncStatusBadge.vue'
 import TagEditor from './components/TagEditor.vue'
 import UpdateDialog from './components/UpdateDialog.vue'
 import UserAgreement from './components/UserAgreement.vue'
-import { applyTheme } from './utils/api'
+import { api, applyTheme } from './utils/api'
 import type { Meme } from './types'
 
 const { state, setMemes, search, goToPage, setSearch, setSortMode, toggleTag, setActiveCollection, refreshTags, refreshCollections, copyMeme, reorderMemes, canReorder, startNativeDrag, selectAllVisible, clearSelection, loadInitData, MEME_PAGE } = useMemes()
@@ -689,6 +689,7 @@ function onMemeRightClick(e: MouseEvent, meme: Meme) {
     { action: 'favorite', label: meme.favorited ? '取消收藏' : '收藏' },
     { action: 'tag', label: '打标签' },
     { action: 'collection', label: '添加分组' },
+    { action: 'copy-original', label: '复制原图' },
     { action: 'export', label: '导出' },
   ]
   if (state.activeCollection && state.activeCollection > 0) {
@@ -872,6 +873,13 @@ async function onCtxAction(action: string) {
         await window.pywebview?.api?.clear_recent()
         search()
       }
+      break
+    }
+    case 'copy-original': {
+      if (!t.memeId) break
+      const result = await api('copy_meme', t.memeId, true)
+      showToast(result?.ok ? '已复制原图。若粘贴丢失动画，请导出原文件后发送' : '复制原图失败')
+      if (result?.ok && state.activeCollection === -3) search()
       break
     }
     case 'export': {

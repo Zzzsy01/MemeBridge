@@ -42,3 +42,13 @@ cookie.txt
 uv.lock
 node_modules/
 src/webui/dist/
+
+# 私密本机文件与打包临时目录
+.env
+*.db-wal
+*.db-shm
+*.jks
+*.keystore
+*.p12
+ffmpeg-win64/
+.pytest_cache/

@@ -1,26 +1,26 @@
-# OhMyMeme 用户协议
+# MemeBridge 用户协议
 
 简体中文（[English](user_agreement-en.md)）
 
-最后更新：2026-11-14
+最后更新：2026-12-09
 
 ---
 
 ### 1. 协议的接受
 
-欢迎使用 OhMyMeme（下称「本应用」或「我们」）。本应用是一款在本机运行的表情包管理与同步工具。
+欢迎使用 MemeBridge（下称「本应用」或「我们」）。本应用是一款在本机运行的表情包管理与同步工具。
 
 当您首次启动本应用、勾选「我已阅读《用户协议》与《隐私策略》」并点击「开始使用」，或继续使用本应用时，即表示您已阅读、理解并接受本协议以及[《隐私策略》](privacy.md)的全部内容。如果您不同意本协议的任何内容，请停止使用本应用并删除已安装的程序。
 
 ### 2. 软件许可
 
-- 本应用为**开源软件**，依据 [GNU General Public License v3.0（GPL-3.0）](../LICENSE) 免费许可使用，源代码位于 [github.com/OhMyMeme/OhMyMeme](https://github.com/OhMyMeme/OhMyMeme)。
+- 本应用为**开源软件**，依据 [GNU General Public License v3.0（GPL-3.0）](../LICENSE) 免费许可使用，源代码位于 [github.com/Zzzsy01/MemeBridge](https://github.com/Zzzsy01/MemeBridge)。
 - 您可以在 GPL-3.0 的条款下自由地使用、复制、分发和修改本应用。GPL-3.0 的完整条款详见仓库内 [LICENSE](../LICENSE) 文件，该文件内容视为本协议的组成部分。
 - 本应用以 Microsoft Store（MSIX）、安装包（InnoSetup/NSIS）、AppImage 等渠道分发，各渠道均为同一份源代码的构建产物。
 
 ### 3. 功能说明
 
-本应用提供（但不限于）以下功能：表情收藏与管理、全局快捷键呼出、剪贴板复制、从抖音/微信/QQ（含 QQNT）/Telegram Desktop 等导入表情、FTP/S3/R2/WebDAV 云端同步、局域网互联、插件扩展。
+本应用提供（但不限于）以下功能：表情收藏与管理、全局快捷键呼出、剪贴板复制、从已保存的图片、QQ（含 QQNT）/Telegram Desktop 等导入表情、FTP/S3/R2/WebDAV 云端同步、局域网互联、插件扩展。
 
 本应用依赖操作系统及第三方组件（如 Windows WebView2 运行时、.NET 桌面运行时、ffmpeg 等）运行；首次启动时会进行环境检测，若环境不满足要求，本应用会提示您安装或修复相应组件。
 
@@ -36,8 +36,6 @@
 本应用的部分功能依赖第三方服务，包括但不限于：
 
 - 检查更新与下载更新时访问 `github.com`、`api.github.com` 及镜像站点；
-- 抖音导入访问抖音相关域名；
-- 微信表情导入访问微信 CDN；
 - QQ 相关导入访问 ADB 下载源及第三方查询接口；
 - 设置页「关于」展示贡献者头像时访问 `contributor.starsfire.top`。
 
@@ -74,4 +72,4 @@
 
 如对本协议或本应用有任何疑问，请通过以下方式联系：
 
-[Issues · OhMyMeme/OhMyMeme](https://github.com/OhMyMeme/OhMyMeme/issues)
+[Issues · Zzzsy01/MemeBridge](https://github.com/Zzzsy01/MemeBridge/issues)

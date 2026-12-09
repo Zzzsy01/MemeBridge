@@ -1,7 +1,13 @@
-name: Build
+name: Desktop Build
 
 on:
+  push:
+    branches: [main]
+    tags: ['v*']
   workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   ffmpeg-win64:
@@ -11,78 +17,46 @@ jobs:
 
   build-windows:
     needs: ffmpeg-win64
-    runs-on: windows-latest
+    runs-on: windows-2025
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.ref }}
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: Install dependencies
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install and build dependencies
         run: |
-          pip install -r requirements.txt
-          pip install pyinstaller
+          python -m pip install -r requirements.txt
+          npm ci
+          npm run build
       - uses: actions/download-artifact@v4
         with:
           name: ffmpeg-win64
           path: ffmpeg-win64
-      - name: Build with PyInstaller
-        run: python scripts/build.py --build-only
-      - name: Verify bundled wechat_keyfinder helper
-        run: python scripts/build.py --verify-helper
-      - name: Verify bundled ffmpeg
-        run: python scripts/build.py --verify-ffmpeg
-      - name: Install InnoSetup
+      - name: Build and verify Windows application
         run: |
-          choco install innosetup --no-progress
-          echo "ISCC_DIR=C:\Program Files (x86)\Inno Setup 6\ISCC.exe" | Out-File -FilePath $env:GITHUB_ENV -Append
-      - name: Build installers (exe + msix)
-        run: python scripts/build.py --installer-only --msix
-      - name: Generate sha256.txt
-        shell: bash
-        run: |
-          python - <<'PY'
-          import glob
-          import hashlib
-          import os
-
-          patterns = [
-              "dist/OhMyMeme-*-setup.exe",
-              "dist/OhMyMeme-*.msix",
-          ]
-          seen = set()
-          files = []
-          for pattern in patterns:
-              for path in sorted(glob.glob(pattern)):
-                  if path not in seen:
-                      seen.add(path)
-                      files.append(path)
-          if not files:
-              raise SystemExit("ERROR: 未找到待校验的 dist 产物")
-
-          def sha256(path):
-              digest = hashlib.sha256()
-              with open(path, "rb") as handle:
-                  for chunk in iter(lambda: handle.read(1 << 20), b""):
-                      digest.update(chunk)
-              return digest.hexdigest()
-
-          with open("dist/sha256.txt", "w", encoding="utf-8", newline="\n") as out:
-              for path in files:
-                  out.write(f"{sha256(path)}  {os.path.basename(path)}\n")
-          print(open("dist/sha256.txt", encoding="utf-8").read())
-          PY
-      - name: Upload artifact
-        uses: actions/upload-artifact@v4
+          python scripts/build.py --build-only
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/build.py --verify-ffmpeg
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path dist/MemeBridge/MemeBridge.exe)) { throw 'Missing MemeBridge.exe' }
+          Copy-Item LICENSE dist/MemeBridge/LICENSE
+          Copy-Item docs/FFMPEG.md dist/MemeBridge/FFMPEG.md
+          Compress-Archive -Path dist/MemeBridge -DestinationPath dist/MemeBridge-Windows-x64.zip
+          $hash = (Get-FileHash dist/MemeBridge-Windows-x64.zip -Algorithm SHA256).Hash.ToLower()
+          "$hash  MemeBridge-Windows-x64.zip" | Set-Content -Encoding ascii dist/sha256.txt
+      - uses: actions/upload-artifact@v4
         with:
-          name: OhMyMeme-Windows
+          name: MemeBridge-Windows-x64
           path: |
-            dist/OhMyMeme-*-setup.exe
-            dist/OhMyMeme-*.msix
+            dist/MemeBridge-Windows-x64.zip
             dist/sha256.txt
-
+          if-no-files-found: error
   build-linux:
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       matrix:
         include:
@@ -115,9 +89,9 @@ jobs:
           import os
 
           patterns = [
-              "dist/OhMyMeme-v*-${{ matrix.arch }}.AppImage",
-              "dist/OhMyMeme-v*-${{ matrix.arch == 'x86_64' && 'amd64' || 'arm64' }}.deb",
-              "dist/OhMyMeme-v*-${{ matrix.arch }}.rpm",
+              "dist/MemeBridge-v*-${{ matrix.arch }}.AppImage",
+              "dist/MemeBridge-v*-${{ matrix.arch == 'x86_64' && 'amd64' || 'arm64' }}.deb",
+              "dist/MemeBridge-v*-${{ matrix.arch }}.rpm",
           ]
           seen = set()
           files = []
@@ -144,14 +118,15 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: OhMyMeme-Linux-${{ matrix.arch }}
+          name: MemeBridge-Linux-${{ matrix.arch }}
           path: |
-            dist/OhMyMeme-v*-${{ matrix.arch }}.AppImage
-            dist/OhMyMeme-v*-${{ matrix.arch == 'x86_64' && 'amd64' || 'arm64' }}.deb
-            dist/OhMyMeme-v*-${{ matrix.arch }}.rpm
+            dist/MemeBridge-v*-${{ matrix.arch }}.AppImage
+            dist/MemeBridge-v*-${{ matrix.arch == 'x86_64' && 'amd64' || 'arm64' }}.deb
+            dist/MemeBridge-v*-${{ matrix.arch }}.rpm
             dist/sha256.txt
 
   build-macos:
+    if: github.event_name == 'workflow_dispatch'
     strategy:
       matrix:
         include:
@@ -181,7 +156,7 @@ jobs:
           import os
 
           patterns = [
-              "dist/OhMyMeme-v*-${{ matrix.arch }}.dmg",
+              "dist/MemeBridge-v*-${{ matrix.arch }}.dmg",
           ]
           seen = set()
           files = []
@@ -208,7 +183,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: OhMyMeme-macOS-${{ matrix.arch }}
+          name: MemeBridge-macOS-${{ matrix.arch }}
           path: |
-            dist/OhMyMeme-v*-${{ matrix.arch }}.dmg
+            dist/MemeBridge-v*-${{ matrix.arch }}.dmg
             dist/sha256.txt

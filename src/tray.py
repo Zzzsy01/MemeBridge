@@ -82,7 +82,7 @@ class TrayManager:
             menu_items = []
             if self._source_mode:
                 menu_items.append(
-                    pystray.MenuItem("OhMyMeme (dev)", lambda: None, enabled=False)
+                    pystray.MenuItem("MemeBridge (dev)", lambda: None, enabled=False)
                 )
             menu_items += [
                 pystray.MenuItem(
@@ -93,7 +93,7 @@ class TrayManager:
             ]
             dev_tag = " (dev)" if self._source_mode else ""
             self._icon = pystray.Icon(
-                "OhMyMeme", icon_image, "OhMyMeme" + dev_tag, pystray.Menu(*menu_items)
+                "MemeBridge", icon_image, "MemeBridge" + dev_tag, pystray.Menu(*menu_items)
             )
             self._lang = lang
             return True
