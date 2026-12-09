@@ -1,0 +1,62 @@
+name: Publish Windows prerelease
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing prerelease tag, for example v0.1.0-alpha.1'
+        required: true
+        type: string
+      build_run:
+        description: 'Successful Desktop Build run ID for the tagged commit'
+        required: true
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      RELEASE_TAG: ${{ inputs.tag }}
+      BUILD_RUN_ID: ${{ inputs.build_run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Verify the build matches the release tag
+        run: |
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-(alpha|beta|rc)\.[0-9]+$ ]]
+          [[ "$BUILD_RUN_ID" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN_ID" |
+            jq --exit-status --arg sha "$(git rev-parse HEAD)" \
+              '.conclusion == "success" and .head_sha == $sha and .path == ".github/workflows/build.yml"'
+          gh run download "$BUILD_RUN_ID" --repo "$GITHUB_REPOSITORY" \
+            --name MemeBridge-Windows-x64 --dir release
+          (cd release && sha256sum --check sha256.txt)
+          python - <<'PY'
+          from zipfile import ZipFile
+
+          with ZipFile("release/MemeBridge-Windows-x64.zip") as archive:
+              for suffix in ("/MemeBridge.exe", "/ffmpeg.exe", "/LICENSE", "/FFMPEG.md"):
+                  if not any(name.endswith(suffix) for name in archive.namelist()):
+                      raise SystemExit(f"Missing archive entry: {suffix}")
+          PY
+      - name: Publish the verified archive
+        run: |
+          cat > release-notes.md <<'EOF'
+          Windows x64 便携测试版。完整解压后运行 `MemeBridge.exe`，首次启动按提示检查 WebView2 和 .NET Framework。
+
+          主窗口支持图片导入、搜索、分组、标签、收藏、最近使用、剪贴板和拖放。右键「复制原图」会跳过格式转换。如目标应用粘贴后丢失动图，可导出原文件并在目标应用中选择文件发送。表情消息由用户在目标客户端发送。
+
+          CI 已构建便携版并验证内置 FFmpeg。源码对应当前标签，FFmpeg 构建方式及对应源码地址见 `docs/FFMPEG.md` 和 `scripts/ffmpeg/build_win64.sh`。文件 SHA-256 见附件。
+
+          Windows 启动、导入、备份和同步已进行回归。QQ、微信、抖音与小黑盒的具体聊天及评论接收行为仍需客户端实测。
+          EOF
+          gh release create "$RELEASE_TAG" release/MemeBridge-Windows-x64.zip release/sha256.txt \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease \
+            --title "MemeBridge Windows $RELEASE_TAG" --notes-file release-notes.md
