@@ -93,7 +93,10 @@ class TrayManager:
             ]
             dev_tag = " (dev)" if self._source_mode else ""
             self._icon = pystray.Icon(
-                "MemeBridge", icon_image, "MemeBridge" + dev_tag, pystray.Menu(*menu_items)
+                "MemeBridge",
+                icon_image,
+                "MemeBridge" + dev_tag,
+                pystray.Menu(*menu_items),
             )
             self._lang = lang
             return True
